@@ -19,7 +19,7 @@ FEATURES=["hour","amount","distance_km","attempts_10m","foreign_transaction","ca
 def evaluate(name, model, X_test, y_test):
     pred=model.predict(X_test)
     proba=model.predict_proba(X_test)[:,1]
-    tn,fp,fn,tp=confusion_matrix(y_test,pred).ravel()
+    tn,fp,fn,tp=confusion_matrix(y_test,pred,labels=[0,1]).ravel()
     return {
         "model":name,
         "precision":round(precision_score(y_test,pred,zero_division=0),4),
@@ -32,6 +32,10 @@ def evaluate(name, model, X_test, y_test):
 
 def train(df: pd.DataFrame):
     X=df[FEATURES]; y=df["fraud"]
+    if y.isna().any() or set(y.unique()) != {0, 1} or y.value_counts().min() < 4:
+        raise ValueError("São necessárias duas classes binárias com pelo menos quatro amostras cada.")
+    if not X.apply(pd.to_numeric, errors="coerce").notna().all().all():
+        raise ValueError("As features devem ser numéricas e não nulas.")
     X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=.25,random_state=42,stratify=y)
     numeric=["hour","amount","distance_km","attempts_10m"]
     prep=ColumnTransformer([("num",StandardScaler(),numeric)],remainder="passthrough")
