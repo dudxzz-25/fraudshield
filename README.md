@@ -1,3 +1,37 @@
+# FraudShield — Transaction Risk Classification
+
+[![CI](https://github.com/dudxzz-25/fraudshield/actions/workflows/ci.yml/badge.svg)](https://github.com/dudxzz-25/fraudshield/actions/workflows/ci.yml)
+
+A machine learning demonstration for rare-event classification and fraud-risk analysis.
+
+**Business use case:** Prioritize potentially suspicious transactions for review and explore the trade-off between missed fraud and false positives.
+
+## What is implemented
+
+Class-weighted logistic regression and random forest, precision, recall, F1, ROC-AUC and confusion matrices; SQL investigation and scored outputs.
+
+**Stack:** Python, Pandas, scikit-learn, SQLite, SQL.
+
+## Run locally
+
+From the repository root, with an activated Python virtual environment:
+
+```bash
+pip install -r requirements.txt
+python scripts/generate_data.py
+python src/train.py
+python -m unittest discover -s tests -v
+```
+
+
+**Scope and limitations:** Synthetic data and demonstration results. Model selection uses test-set F1; independent validation is necessary before production. Do not automatically block real transactions using this prototype.
+
+[Leia a documentação em português](#português-brasil)
+
+---
+
+## Português (Brasil)
+
 # FraudShield
 
 <p align="center">
