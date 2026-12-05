@@ -137,3 +137,7 @@ O projeto não representa um sistema antifraude de produção. Não há dados re
 Desenvolvido por **Eduardo de Toledo Dias**.
 
 [Portfólio](https://dudxzz-25.github.io/portfolio-web/) · [GitHub](https://github.com/dudxzz-25) · [LinkedIn](https://www.linkedin.com/in/eduardo-de-toledo-dias-880b9834b/)
+
+## Qualidade e limitações operacionais
+
+Os modelos são comparados por F1 no conjunto de teste; portanto o resultado do modelo escolhido não é uma estimativa independente de desempenho final. Para produção, separe validação e teste final, avalie PR-AUC e calibração, use dados representativos e monitore falsos positivos. O sistema não deve bloquear transações reais sem revisão humana.
